@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>STUNDENPLAN // Abfahrtstafel</title>
+<style>
+:root{color-scheme:dark;--bg:#03101c;--panel:#071b2b;--panel2:#0b263b;--line:#28516d;--cyan:#79d5ff;--blue:#1686df;--yellow:#ffd95b;--green:#55d89b;--red:#ff4b58;--purple:#b16bfa;--orange:#ff9d27;--text:#f2f7fc;--muted:#a7bfd1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b59 0%,#061725 48%,#020b13 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1680px;margin:0 auto;padding:0 18px 24px}
+.masthead{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 20px;border-bottom:2px solid #5bb9ec;background:linear-gradient(110deg,#061321,#102b42 58%,#071522);position:relative;overflow:hidden}
+.masthead:after{content:"";position:absolute;right:34%;top:-45px;width:320px;height:180px;transform:skew(-35deg);background:repeating-linear-gradient(90deg,#1d5a80 0 25px,transparent 25px 48px);opacity:.25;pointer-events:none}
+.identity,.head-right{display:flex;align-items:center;gap:16px;position:relative;z-index:1}.logo{width:70px;height:70px;border:4px solid #eaf6ff;border-radius:18px;display:grid;place-items:center;font-size:43px;color:#fff}.brand h1{font-size:clamp(22px,3vw,39px);margin:0;font-weight:900;letter-spacing:-.03em}.brand p{margin:2px 0 0;font-size:17px;color:#d7e7f4}.head-chip{display:flex;align-items:center;gap:13px;padding:0 22px;border-left:2px solid #8bb6d0;font-size:clamp(19px,2.5vw,34px);font-weight:800}.head-chip .symbol{font-size:34px}.head-chip.clock{font-size:clamp(25px,3vw,42px);font-variant-numeric:tabular-nums}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px 12px}.day-tabs{display:flex;gap:6px;overflow:auto}.day-tab{border:1px solid #2b526c;background:#0b2032;color:#c4d7e5;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:800;white-space:nowrap}.day-tab.active{background:#167cc1;border-color:#8cdbff;color:white;box-shadow:0 0 15px #1686df55}.actions{display:flex;gap:8px}.btn{border:1px solid #3a6582;background:#102d44;color:#f2f8fd;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:800}.btn:hover{border-color:var(--cyan);background:#16415f}.btn.primary{background:#147fc1;border-color:#78d2ff}
+.dashboard{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,.8fr);gap:14px}.panel{border:2px solid #65bde9;border-radius:13px;background:linear-gradient(145deg,#0a2032ee,#061523f5);box-shadow:0 0 15px #1686df20,inset 0 0 18px #1c57741c;overflow:hidden;min-width:0}.panel-title{padding:9px 15px;border-bottom:1px solid #47728c;background:linear-gradient(90deg,#102d45,#0a1d2e);font-size:clamp(15px,1.6vw,22px);font-weight:900}.board-head,.lesson-row{display:grid;grid-template-columns:92px 92px 68px minmax(150px,1fr) minmax(110px,.7fr) 110px;gap:8px;align-items:center}.board-head{padding:8px 14px;color:#d8eaf6;background:#102c42;font-size:12px;font-weight:900;border-bottom:1px solid #47728c}.lesson-row{padding:8px 14px;min-height:47px;border-bottom:1px solid #24435a;font-size:15px}.lesson-row:last-child{border-bottom:0}.lesson-row.current{background:linear-gradient(90deg,#1b604cbb,#0d2a36)}.lesson-row.current:before{content:"";position:absolute}.lesson-row.past{opacity:.42}.lesson-row.break{background:#164d3d;border:1px solid #71d7a6;border-radius:7px;margin:2px 7px;padding:6px 7px}.time,.arrival{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}.line-tag{display:inline-grid;place-items:center;min-width:52px;padding:5px 7px;border-radius:7px;background:#087bd2;border:1px solid #67c7ff;font-weight:900;font-size:14px}.line-tag.math{background:#cf1725;border-color:#ff7d82}.line-tag.pause{background:#087d2e;border-color:#5bdb86}.line-tag.phys{background:#7823b4;border-color:#d18bff}.line-tag.rel{background:#dd7600;border-color:#ffc06a}.line-tag.other{background:#176da9}.dest{font-weight:800}.dest .ico{display:inline-block;width:29px;font-size:21px;margin-right:5px}.room{color:#d5e6f1}.status{font-size:13px;font-weight:800;color:#b6ef9b}.status.halt{color:#b7f1cf}.status.soon{color:var(--yellow)}.status.done{color:#8ca4b7}.lower-grid{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(360px,1.35fr) minmax(250px,.85fr);gap:14px;margin-top:14px}.next-body{padding:13px}.next-card{border:2px solid #ff777d;border-radius:11px;background:linear-gradient(110deg,#a80e1b,#d52b35);padding:12px;display:flex;align-items:center;gap:12px;font-size:clamp(18px,2vw,29px);font-weight:900;box-shadow:0 0 18px #f33a4430}.next-icon{width:62px;height:62px;background:#06131d;border:3px solid #fff;border-radius:9px;display:grid;place-items:center;font-size:36px}.next-details{display:grid;gap:0;margin-top:8px}.detail{padding:9px 4px;border-bottom:1px solid #29475b;font-size:16px}.detail b{color:#fff}.map-wrap{padding:12px;background-color:#071a29;background-image:linear-gradient(#1c3b50 1px,transparent 1px),linear-gradient(90deg,#1c3b50 1px,transparent 1px);background-size:22px 22px}.campus-map{width:100%;height:220px;display:block}.legend-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.legend-item{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0}.legend-symbol{font-size:22px;width:29px;text-align:center}.legend-tag{min-width:43px;text-align:center;padding:4px 6px;border-radius:6px;background:#147fc1;font-weight:900}.board-foot{padding:9px 14px;color:#9eb9cb;font-size:11px;border-top:1px solid #294b63;display:flex;justify-content:space-between;gap:10px}.empty{padding:30px;text-align:center;color:var(--muted)}.hint{color:#9bb4c7;font-size:11px;line-height:1.5;margin:10px 2px}
+.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.open{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#0b2032;border:1px solid #65bde9;border-radius:14px;box-shadow:0 20px 70px #000b}.modal-head{padding:18px 20px;border-bottom:1px solid #34576e;display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.modal-body{padding:18px 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#b4cada;font-weight:800;text-transform:uppercase}.field input,.field select{background:#041421;border:1px solid #365b73;border-radius:8px;padding:10px;color:#fff}.modal-actions{display:flex;justify-content:space-between;margin-top:16px}.entries{margin-top:20px;border-top:1px solid #34576e;padding-top:13px}.entries h4{font-size:12px;color:#b4cada}.entry{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #24435a;font-size:12px}.entry span{color:#9eb4c4}.entry-actions{display:flex;gap:5px}
+@media(max-width:1000px){.lower-grid{grid-template-columns:1fr 1fr}.lower-grid .map-panel{grid-column:1/-1;grid-row:1}.dashboard{grid-template-columns:1fr}.head-chip{padding:0 10px}.board-head,.lesson-row{grid-template-columns:78px 78px 58px minmax(130px,1fr) minmax(95px,.7fr) 95px;gap:5px}.lesson-row{font-size:13px}.time,.arrival{font-size:15px}}
+@media(max-width:650px){.app{padding:0 8px 18px}.masthead{padding:10px;min-height:72px}.logo{width:48px;height:48px;font-size:30px;border-width:3px}.identity{gap:9px}.brand p{font-size:11px}.head-chip{font-size:14px;gap:5px;border:0;padding:0 4px}.head-chip .symbol{font-size:21px}.head-chip.clock{font-size:20px}.head-right{gap:5px}.toolbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.board-head{display:none}.lesson-row{grid-template-columns:62px 57px minmax(0,1fr) 84px;gap:5px;padding:9px 8px}.lesson-row .arrival{display:none}.lesson-row .room{grid-column:3;grid-row:2;font-size:10px;margin-top:-5px}.lesson-row .dest{grid-column:3;grid-row:1;font-size:12px}.lesson-row .line-tag{grid-column:2;grid-row:1/3}.lesson-row .status{grid-column:4;grid-row:1/3;text-align:right;font-size:10px}.time{font-size:14px;grid-row:1/3}.lower-grid{grid-template-columns:1fr}.lower-grid .map-panel{grid-column:auto}.campus-map{height:190px}.panel-title{font-size:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.legend-body{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <div class="identity">
+      <div class="logo">🚉</div>
+      <div class="brand"><h1>Schulfahrplan</h1><p>Dein persönlicher Stundenplan</p></div>
+    </div>
+    <div class="head-right">
+      <div class="head-chip"><span class="symbol">▦</span><span id="dayTitle">Montag</span></div>
+      <div class="head-chip clock"><span class="symbol">◷</span><strong id="clock">07:32</strong></div>
+    </div>
+  </header>
+  <div class="toolbar">
+    <nav class="day-tabs" id="dayTabs" aria-label="Wochentag auswählen"></nav>
+    <div class="actions"><button class="btn" id="togglePast">Vergangene anzeigen</button><button class="btn primary" id="openSettings">⚙ Stundenplan bearbeiten</button></div>
+  </div>
+  <main>
+    <div class="dashboard">
+      <section class="panel">
+        <div class="panel-title">Abfahrtstafel · Unterricht heute</div>
+        <div class="board-head"><span>Abfahrt</span><span>Ankunft</span><span>Linie</span><span>Ziel / Unterricht</span><span>Ort (Raum)</span><span>Status</span></div>
+        <div id="scheduleRows"></div>
+        <div class="board-foot"><span id="dateLine">Dein Schultag auf einen Blick</span><span id="tripCount">0 Einträge</span></div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">Streckenverlauf · Schultag</div>
+        <div id="routeList" style="padding:8px 16px"></div>
+      </section>
+    </div>
+    <div class="lower-grid">
+      <section class="panel">
+        <div class="panel-title">🚉 Nächster Halt</div>
+        <div class="next-body" id="nextStop"></div>
+      </section>
+      <section class="panel map-panel">
+        <div class="panel-title">Schulgelände · Übersicht</div>
+        <div class="map-wrap">
+          <svg class="campus-map" viewBox="0 0 620 220" role="img" aria-label="Schematische Campusübersicht">
+            <path d="M65 115 H210 V55 H420 V145 H545" fill="none" stroke="#6b8799" stroke-width="20" stroke-linejoin="round"/>
+            <path d="M65 115 H210 V55 H420 V145 H545" fill="none" stroke="#c1d3df" stroke-width="2" stroke-dasharray="8 6"/>
+            <rect x="25" y="25" width="165" height="62" rx="5" fill="#56366e" stroke="#d49aff" stroke-width="3"/>
+            <text x="107" y="51" fill="white" text-anchor="middle" font-size="20" font-weight="bold">Haus C</text><text x="107" y="73" fill="#eee" text-anchor="middle" font-size="15">Fachräume</text>
+            <rect x="225" y="20" width="170" height="68" rx="5" fill="#24516a" stroke="#85d9ff" stroke-width="3"/>
+            <text x="310" y="49" fill="white" text-anchor="middle" font-size="20" font-weight="bold">Haus A</text><text x="310" y="72" fill="#eee" text-anchor="middle" font-size="15">Unterricht</text>
+            <rect x="435" y="25" width="160" height="62" rx="5" fill="#653c3f" stroke="#ffaaaa" stroke-width="3"/>
+            <text x="515" y="51" fill="white" text-anchor="middle" font-size="20" font-weight="bold">Haus B</text><text x="515" y="73" fill="#eee" text-anchor="middle" font-size="15">Klassenräume</text>
+            <rect x="210" y="120" width="200" height="80" rx="9" fill="#174b3c" stroke="#72d7a4" stroke-width="3"/>
+            <text x="310" y="155" fill="white" text-anchor="middle" font-size="21" font-weight="bold">Schulhof</text><text x="310" y="180" fill="#d6f7e6" text-anchor="middle" font-size="15">Pausenbereich</text>
+            <circle cx="65" cy="115" r="13" fill="#1686df" stroke="white" stroke-width="4"/><text x="65" y="151" fill="white" text-anchor="middle" font-size="14">Start</text>
+            <circle cx="545" cy="145" r="13" fill="#ff4b58" stroke="white" stroke-width="4"/><text x="545" y="177" fill="white" text-anchor="middle" font-size="14">Ziel</text>
+            <text x="580" y="17" fill="#d8eaf6" font-size="14">N ↑</text>
+          </svg>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">Legende</div>
+        <div class="legend-body">
+          <div class="legend-item"><span class="legend-tag">S</span> Start / Abschluss</div>
+          <div class="legend-item"><span class="legend-symbol">▦</span> Mathematik</div>
+          <div class="legend-item"><span class="legend-tag" style="background:#cf1725">M</span> Mathematik</div>
+          <div class="legend-item"><span class="legend-symbol">⚛</span> Naturwissenschaft</div>
+          <div class="legend-item"><span class="legend-tag" style="background:#7823b4">PH</span> Fachunterricht</div>
+          <div class="legend-item"><span class="legend-symbol">☕</span> Pause</div>
+          <div class="legend-item"><span class="legend-tag" style="background:#087d2e">P</span> Pause</div>
+          <div class="legend-item"><span class="legend-symbol">♟</span> Schach AG</div>
+        </div>
+      </section>
+    </div>
+    <p class="hint">Die Gebäudeübersicht ist schematisch. Räume kannst du im Bearbeitungsmenü deinen tatsächlichen Klassenräumen zuordnen.</p>
+  </main>
+</div>
+
+<div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">Stundenplan verwalten</h3><button class="btn" id="closeSettings" aria-label="Schließen">✕</button></div>
+    <div class="modal-body">
+      <form id="lessonForm">
+        <input type="hidden" id="lessonId">
+        <div class="form-grid">
+          <div class="field"><label for="lessonDay">Wochentag</label><select id="lessonDay"><option value="1">Montag</option><option value="2">Dienstag</option><option value="3">Mittwoch</option><option value="4">Donnerstag</option><option value="5">Freitag</option></select></div>
+          <div class="field"><label for="lessonSubject">Fach</label><input id="lessonSubject" required maxlength="60" placeholder="z. B. Mathematik"></div>
+          <div class="field"><label for="lessonStart">Beginn</label><input id="lessonStart" type="time" required></div>
+          <div class="field"><label for="lessonEnd">Ende</label><input id="lessonEnd" type="time" required></div>
+          <div class="field full"><label for="lessonRoom">Raum / Gebäude</label><input id="lessonRoom" maxlength="60" placeholder="z. B. R 203"></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn" id="resetForm">Leeren</button><button type="submit" class="btn primary">Speichern</button></div>
+      </form>
+      <div class="entries"><h4>ALLE STUNDEN</h4><div id="lessonEntries"></div></div>
+      <p class="hint">Deine Änderungen werden lokal im Browser gespeichert.</p>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const DAYS = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"];
+  const KEY = "campus-transit-timetable-v2";
+  const sample = [
+    // Montag
+    [1,"Englisch","07:55","08:40",""],
+    [1,"Mathematik","08:40","09:25",""],
+    [1,"Pause","09:25","09:45","Schulhof / Mensa"],
+    [1,"Deutsch","09:45","10:30",""],
+    [1,"Deutsch","10:30","11:15",""],
+    [1,"Pause","11:15","11:35","Schulhof / Mensa"],
+    [1,"Biologie","11:35","12:20",""],
+    [1,"Selbstständiges Lernen","12:25","13:10",""],
+    [1,"Mittagspause","13:10","14:15","Schulhof / Mensa"],
+    [1,"Gesellschaftslehre","14:15","15:00",""],
+    [1,"Gesellschaftslehre","15:00","15:45",""],
+    // Dienstag
+    [2,"Türkisch","07:55","08:40",""],
+    [2,"Biologie","08:40","09:25",""],
+    [2,"Englisch","09:45","10:30",""],
+    [2,"Englisch","10:30","11:15",""],
+    [2,"Selbstständiges Lernen","11:35","12:20",""],
+    [2,"Klassenrat","12:25","13:10",""],
+    [2,"AG (nach Wahl)","14:15","15:00",""],
+    [2,"AG (nach Wahl)","15:00","15:45",""],
+    // Mittwoch
+    [3,"Wirtschaftslehre","07:55","08:40",""],
+    [3,"Wirtschaftslehre","08:40","09:25",""],
+    [3,"Religion","09:45","10:30",""],
+    [3,"Religion","10:30","11:15",""],
+    [3,"Kunst","11:35","12:20",""],
+    [3,"Kunst","12:25","13:10",""],
+    [3,"Schach AG","14:15","15:00",""],
+    [3,"Türkisch","15:00","15:45",""],
+    // Donnerstag
+    [4,"Englisch","07:55","08:40",""],
+    [4,"Mathematik","08:40","09:25",""],
+    [4,"Schach AG","09:45","10:30",""],
+    [4,"Schach AG","10:30","11:15",""],
+    [4,"Deutsch","11:35","12:20",""],
+    [4,"Deutsch","12:25","13:10",""],
+    [4,"Selbstständiges Lernen","14:15","15:00",""],
+    [4,"Selbstständiges Lernen","15:00","15:45",""],
+    // Freitag
+    [5,"Chemie","07:55","08:40",""],
+    [5,"Chemie","08:40","09:25",""],
+    [5,"Mathematik","09:45","10:30",""],
+    [5,"Mathematik","10:30","11:15",""],
+    [5,"Sport","11:35","12:20",""],
+    [5,"Sport","12:25","13:10",""]
+  ];
+  let lessons = load();
+  let selectedDay = Math.min(5, Math.max(1, new Date().getDay() || 1));
+  let showPast = false;
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,"0");
+  function load(){
+    try { const raw = localStorage.getItem(KEY); if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed;} } catch(e){}
+    return sample.map((x,i)=>({id:"sample-"+i,day:x[0],subject:x[1],start:x[2],end:x[3],room:x[4]}));
+  }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(lessons));}catch(e){alert("Speichern nicht möglich. Bitte prüfe die Browser-Speichereinstellungen.");} }
+  function minutes(t){const [h,m]=t.split(":").map(Number);return h*60+m;}
+  function renderTabs(){
+    $("dayTabs").innerHTML = DAYS.map((d,i)=>`<button class="day-tab ${selectedDay===i+1?"active":""}" data-day="${i+1}" aria-pressed="${selectedDay===i+1}">${d.slice(0,2).toUpperCase()}<br>${d}</button>`).join("");
+    $("dayTabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{selectedDay=Number(b.dataset.day);render();}));
+  }
+  function render(){
+    renderTabs();
+    const now=new Date(), today=now.getHours()*60+now.getMinutes(), isToday=selectedDay===(now.getDay()||7);
+    $("dayTitle").textContent=DAYS[selectedDay-1];
+    $("dateLine").textContent=isToday ? now.toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}) : "Dein Schultag · "+DAYS[selectedDay-1];
+    const list=lessons.filter(x=>Number(x.day)===selectedDay).sort((a,b)=>a.start.localeCompare(b.start));
+    const visible=list.filter(x=>showPast || !isToday || minutes(x.end)>today);
+    $("tripCount").textContent=`${visible.length} von ${list.length} Halten angezeigt`;
+    const code=x=>/pause/i.test(x.subject)?"P":/mathe/i.test(x.subject)?"M":/physik/i.test(x.subject)?"PH":/religion/i.test(x.subject)?"RE":/schach/i.test(x.subject)?"♟":/sport/i.test(x.subject)?"SP":/englisch/i.test(x.subject)?"EN":/deutsch/i.test(x.subject)?"DE":/kunst/i.test(x.subject)?"KU":/biologie|chemie/i.test(x.subject)?"NW":"S";
+    const icon=x=>/pause/i.test(x.subject)?"☕":/mathe/i.test(x.subject)?"▦":/physik|biologie|chemie/i.test(x.subject)?"⚛":/religion/i.test(x.subject)?"♙":/schach/i.test(x.subject)?"♟":/sport/i.test(x.subject)?"⚽":"⚑";
+    const cls=x=>/pause/i.test(x.subject)?"pause":/mathe/i.test(x.subject)?"math":/physik/i.test(x.subject)?"phys":/religion/i.test(x.subject)?"rel":"other";
+    $("scheduleRows").innerHTML=visible.length?visible.map(x=>{
+      const st=minutes(x.start),en=minutes(x.end),past=isToday&&en<=today,current=isToday&&st<=today&&today<en,delta=st-today,isBreak=/pause/i.test(x.subject);
+      let status=past?"Beendet":current?(isBreak?"Halt":"LÄUFT JETZT"):isToday?(delta<60?`in ${delta} Min.`:`in ${Math.floor(delta/60)} Std.`):"planmäßig";
+      const statusClass=past?"done":isBreak&&!past?"halt":current?"halt":"soon";
+      return `<div class="lesson-row ${past?"past":""} ${current?"current":""} ${isBreak?"break":""}">
+        <div class="time">${x.start}</div><div class="arrival">${x.end}</div>
+        <div><span class="line-tag ${cls(x)}">${code(x)}</span></div>
+        <div class="dest"><span class="ico">${icon(x)}</span>${escapeHtml(x.subject)}</div>
+        <div class="room">${escapeHtml(x.room||"Raum ergänzen")}</div>
+        <div class="status ${statusClass}">${status}</div>
+      </div>`;
+    }).join(""):'<div class="empty">Für diesen Tag sind keine Stunden eingetragen.</div>';
+    const next=list.find(x=>minutes(x.end)>today);
+    $("nextStop").innerHTML=next?`<div class="next-card"><div class="next-icon">${icon(next)}</div><div><small style="display:block;font-size:12px;opacity:.85">NÄCHSTER HALT · ${code(next)}</small>${escapeHtml(next.subject)}</div></div>
+      <div class="next-details"><div class="detail">◷ &nbsp; <b>Beginn:</b> ${next.start} Uhr ${isToday?`(${Math.max(0,minutes(next.start)-today)} Min.)`:""}</div><div class="detail">⌖ &nbsp; <b>Raum:</b> ${escapeHtml(next.room||"Noch nicht eingetragen")}</div><div class="detail">➜ &nbsp; <b>Ende:</b> ${next.end} Uhr</div></div>`:'<div class="empty">Keine weiteren Halte heute.</div>';
+    $("routeList").innerHTML=list.length?`<div style="border-left:4px solid #4f9fcf;margin:5px 0 5px 12px;padding-left:18px">${list.map(x=>{const past=isToday&&minutes(x.end)<=today;const current=isToday&&minutes(x.start)<=today&&today<minutes(x.end);return `<div style="position:relative;padding:5px 0 8px;font-size:14px;${past?'opacity:.45':''}"><span style="position:absolute;left:-27px;top:6px;width:17px;height:17px;border-radius:50%;background:${/pause/i.test(x.subject)?'#22b573':current?'#ffd95b':'#1686df'};border:3px solid #eaf6ff"></span><b>${escapeHtml(x.subject)}</b><span style="display:block;color:#9fb9ca;font-size:11px">${x.start} – ${x.end}</span></div>`}).join("")}</div>`:'<div class="empty">Noch keine Halte.</div>';
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function tick(){const n=new Date();$("clock").textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}`;render();}
+  function resetForm(){ $("lessonForm").reset();$("lessonId").value="";$("lessonDay").value=String(selectedDay);$("lessonStart").value="08:15";$("lessonEnd").value="09:45"; }
+  function renderEntries(){
+    const sorted=[...lessons].sort((a,b)=>a.day-b.day||a.start.localeCompare(b.start));
+    $("lessonEntries").innerHTML=sorted.length?sorted.map(x=>`<div class="entry"><div><b>${DAYS[x.day-1]}</b> · ${escapeHtml(x.subject)}<br><span>${x.start}–${x.end} · ${escapeHtml(x.room||"Kein Raum")}</span></div><div class="entry-actions"><button class="btn small" data-edit="${x.id}">Ändern</button><button class="btn small" data-delete="${x.id}" aria-label="Löschen">✕</button></div></div>`).join(""):'<div class="hint">Noch keine Stunden eingetragen.</div>';
+    $("lessonEntries").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editLesson(b.dataset.edit)));
+    $("lessonEntries").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Diese Stunde wirklich löschen?")){lessons=lessons.filter(x=>x.id!==b.dataset.delete);save();renderEntries();render();}}));
+  }
+  function editLesson(id){const x=lessons.find(a=>a.id===id);if(!x)return;$("lessonId").value=x.id;$("lessonDay").value=x.day;$("lessonSubject").value=x.subject;$("lessonStart").value=x.start;$("lessonEnd").value=x.end;$("lessonRoom").value=x.room||"";$("lessonSubject").focus();}
+  $("lessonForm").addEventListener("submit",e=>{
+    e.preventDefault();const start=$("lessonStart").value,end=$("lessonEnd").value;
+    if(minutes(end)<=minutes(start)){alert("Die Endzeit muss nach der Beginnzeit liegen.");return;}
+    const id=$("lessonId").value;
+    const item={id:id||("lesson-"+Date.now()+"-"+Math.random().toString(16).slice(2)),day:Number($("lessonDay").value),subject:$("lessonSubject").value.trim(),start,end,room:$("lessonRoom").value.trim()};
+    if(!item.subject){alert("Bitte gib ein Fach ein.");return;}
+    if(id)lessons=lessons.map(x=>x.id===id?item:x);else lessons.push(item);
+    save();resetForm();renderEntries();render();
+  });
+  $("resetForm").addEventListener("click",resetForm);
+  $("openSettings").addEventListener("click",()=>{$("settingsOverlay").classList.add("open");resetForm();renderEntries();});
+  $("closeSettings").addEventListener("click",()=>$("settingsOverlay").classList.remove("open"));
+  $("settingsOverlay").addEventListener("click",e=>{if(e.target===$("settingsOverlay"))$("settingsOverlay").classList.remove("open");});
+  $("togglePast").addEventListener("click",()=>{showPast=!showPast;$("togglePast").textContent=showPast?"Vergangene ausblenden":"Vergangene anzeigen";render();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")$("settingsOverlay").classList.remove("open");});
+  resetForm();tick();setInterval(tick,15000);
+})();
+</script>
+</body>
+</html>
